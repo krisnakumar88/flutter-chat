@@ -25,7 +25,7 @@ class _ChatItemState extends State<ChatItem> {
         Navigator.of(context).push(
           MaterialPageRoute(
             builder: (context) {
-              return ChatDetail();
+              return ChatDetail(nama: widget.nama, text: widget.message, date: widget.date,);
             },
           ),
         );
@@ -34,14 +34,14 @@ class _ChatItemState extends State<ChatItem> {
         padding: EdgeInsets.all(16),
         margin: EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: Colors.lightBlue,
-          border: Border.all(color: Colors.red, width: 2),
+          color: Colors.blueGrey,
+          border: Border.all(color: Colors.blue, width: 2),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Row(
           children: [
             CircleAvatar(
-              backgroundImage: AssetImage('images/avatar.jpg'),
+              backgroundImage: AssetImage('images/avatar2.jpeg'),
             ), // cuman ganti ini
             Expanded(
               child: Padding(
@@ -60,7 +60,7 @@ class _ChatItemState extends State<ChatItem> {
                     Padding(padding: EdgeInsets.all(2)),
                     Row(
                       children: [
-                        Icon(Icons.check, size: 18, color: Colors.black),
+                        Icon(Icons.check, size: 18, color: Colors.blue),
                         Text(
                           widget.message,
                           style: TextStyle(color: Colors.black),
